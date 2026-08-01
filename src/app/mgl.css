@@ -1,0 +1,241 @@
+/* =====================================================================
+   MGL — Mzansi Gaming League
+   Design tokens and shared styles. Imported once in app/layout.tsx.
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+  --bg: #060b0a;
+  --panel: #0d1513;
+  --panel-2: #111c19;
+  --line: #1e2f2a;
+  --grn: #2ee59d;
+  --gld: #e0b64a;
+  --red: #f0855e;
+  --txt: #e6efec;
+  --mut: #6e837c;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: Archivo, system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image:
+    linear-gradient(rgba(46, 229, 157, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 229, 157, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+.muted {
+  color: var(--mut);
+}
+.sm {
+  font-size: 13px;
+}
+.pos {
+  color: var(--grn);
+}
+.neg {
+  color: var(--red);
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--grn);
+  margin: 0 0 10px;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.page-title {
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.group-name {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin: 0;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 620px;
+}
+
+.tbl th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mut);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.tbl th.num,
+.tbl td.num {
+  text-align: right;
+}
+
+.tbl th:nth-child(2),
+.tbl td:nth-child(2) {
+  text-align: left;
+}
+
+.tbl td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(30, 47, 42, 0.55);
+  position: relative;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl tbody tr:hover {
+  background: var(--panel-2);
+}
+
+.tbl tr.qual td:first-child {
+  box-shadow: inset 2px 0 0 var(--grn);
+}
+
+.pts {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.team-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crest {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--grn);
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(46, 229, 157, 0.16),
+    #0a1412
+  );
+  border: 1px solid rgba(46, 229, 157, 0.24);
+}
+
+.team-name {
+  display: block;
+  font-weight: 700;
+}
+
+.team-city {
+  display: block;
+  font-size: 11px;
+  color: var(--mut);
+  margin-top: 1px;
+}
+
+/* Playoff cut line, drawn under the last qualifying row */
+.cut-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(46, 229, 157, 0.5);
+  pointer-events: none;
+}
+
+.cut-note {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 11px;
+  color: var(--mut);
+  border-top: 1px solid var(--line);
+}
+
+.notice {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.notice p {
+  margin: 6px 0 0;
+  color: var(--mut);
+}
+
+.notice-error {
+  border-color: rgba(240, 133, 94, 0.4);
+}
+
+.notice-error strong {
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
