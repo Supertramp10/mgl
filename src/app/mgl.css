@@ -904,3 +904,363 @@ a {
     display: none;
   }
 }
+
+/* -------------------------------------------------------- leagues page */
+
+.league-card {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  padding: 26px;
+  margin-bottom: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.league-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.league-card.tier-1::before {
+  background: radial-gradient(420px 200px at 50% 40%, rgba(224, 182, 74, 0.1), transparent 70%);
+}
+
+.league-card.tier-2::before {
+  background: radial-gradient(420px 200px at 50% 40%, rgba(46, 229, 157, 0.07), transparent 70%);
+}
+
+.league-card.tier-3::before {
+  background: radial-gradient(420px 200px at 50% 40%, rgba(96, 165, 250, 0.06), transparent 70%);
+}
+
+.league-main,
+.league-side {
+  position: relative;
+}
+
+.league-name {
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 4px 0 8px;
+}
+
+.league-blurb {
+  margin: 0 0 16px;
+}
+
+.league-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.league-side {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.reg-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gld);
+}
+
+.reg-open .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--gld);
+  box-shadow: 0 0 8px var(--gld);
+}
+
+.reg-closed {
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.capacity {
+  margin-bottom: 12px;
+}
+
+.capacity-bar {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+
+.capacity-fill {
+  height: 100%;
+  background: var(--grn);
+  box-shadow: 0 0 10px rgba(46, 229, 157, 0.5);
+}
+
+.league-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------------- teams page */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: 0.16s;
+}
+
+.team-card:hover {
+  border-color: var(--grn);
+  background: var(--panel-2);
+}
+
+.crest.lg {
+  width: 46px;
+  height: 46px;
+  font-size: 12px;
+}
+
+.crest.xl {
+  width: 82px;
+  height: 82px;
+  font-size: 20px;
+  border-radius: 12px;
+}
+
+.team-card-name {
+  display: block;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.team-card-rec {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.verified {
+  color: var(--grn);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.verified.pill {
+  border: 1px solid rgba(46, 229, 157, 0.35);
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------- team detail */
+
+.crumbs {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin: 0 0 16px;
+}
+
+.crumbs a:hover {
+  color: var(--grn);
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 26px;
+}
+
+.team-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.team-title {
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.team-record {
+  display: flex;
+  gap: 32px;
+  text-align: right;
+}
+
+.record-big {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.team-body {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.tag.captain {
+  margin-left: 8px;
+  color: var(--grn);
+  border-color: rgba(46, 229, 157, 0.3);
+  background: rgba(46, 229, 157, 0.08);
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 70px 70px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(30, 47, 42, 0.55);
+  font-size: 13px;
+}
+
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.history-row:hover {
+  background: var(--panel-2);
+}
+
+.history-opponent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.history-opponent a:hover {
+  color: var(--grn);
+}
+
+.history-score {
+  text-align: center;
+  font-weight: 700;
+}
+
+.result-chip {
+  justify-self: end;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 4px;
+  color: var(--mut);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.result-chip.win {
+  color: var(--grn);
+  border-color: rgba(46, 229, 157, 0.3);
+  background: rgba(46, 229, 157, 0.08);
+}
+
+.result-chip.loss {
+  color: var(--red);
+  border-color: rgba(240, 133, 94, 0.3);
+  background: rgba(240, 133, 94, 0.08);
+}
+
+.stat-list {
+  margin: 0 0 14px;
+}
+
+.stat-list > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(30, 47, 42, 0.5);
+  font-size: 13px;
+}
+
+.stat-list dt {
+  color: var(--mut);
+}
+
+.stat-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.btn.full {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .league-card,
+  .team-body {
+    grid-template-columns: 1fr;
+  }
+
+  .league-side {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  .team-record {
+    gap: 20px;
+    text-align: left;
+  }
+
+  .history-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+}
