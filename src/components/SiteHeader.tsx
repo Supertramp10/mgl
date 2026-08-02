@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { getBrowserSupabase } from "@/lib/supabase-browser";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -11,8 +12,23 @@ const LINKS = [
   { href: "/teams", label: "Teams" },
 ];
 
-export default function SiteHeader() {
+export type HeaderUser = {
+  handle: string;
+  display_name: string;
+  avatar_url: string | null;
+  is_admin: boolean;
+};
+
+export default function SiteHeader({ user }: { user: HeaderUser | null }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function signOut() {
+    const supabase = getBrowserSupabase();
+    await supabase.auth.signOut();
+    router.refresh();
+    router.push("/");
+  }
 
   return (
     <header className="site-header">
@@ -41,7 +57,40 @@ export default function SiteHeader() {
             </Link>
           );
         })}
+        {user?.is_admin && (
+          <Link
+            href="/admin"
+            className={
+              pathname.startsWith("/admin") ? "nav-link active" : "nav-link"
+            }
+          >
+            Admin
+          </Link>
+        )}
       </nav>
+
+      <div className="auth-actions">
+        {user ? (
+          <>
+            <Link href="/account" className="account-chip">
+              {user.avatar_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={user.avatar_url} alt="" className="account-avatar" />
+              ) : (
+                <span className="account-avatar placeholder" />
+              )}
+              <span className="account-name">{user.display_name}</span>
+            </Link>
+            <button className="btn btn-ghost small" onClick={signOut}>
+              Sign out
+            </button>
+          </>
+        ) : (
+          <Link href="/login" className="btn btn-primary small">
+            Sign in
+          </Link>
+        )}
+      </div>
     </header>
   );
 }

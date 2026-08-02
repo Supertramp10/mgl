@@ -786,3 +786,121 @@ a {
     border-top: 1px solid var(--line);
   }
 }
+
+/* ---------------------------------------------------------------- auth */
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  transition: 0.15s;
+}
+
+.account-chip:hover {
+  border-color: var(--grn);
+}
+
+.account-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  object-fit: cover;
+  display: block;
+}
+
+.account-avatar.placeholder {
+  background: linear-gradient(140deg, #1d3b33, #0d1c18);
+  border: 1px solid var(--line);
+}
+
+.account-name {
+  font-size: 12px;
+  font-weight: 700;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.login-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 72px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  margin-bottom: 0;
+}
+
+.login-title {
+  font-size: 34px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.login-blurb {
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.login-error {
+  margin-bottom: 18px;
+  padding: 14px;
+}
+
+.oauth-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: 0.16s;
+}
+
+.oauth-btn:hover:not(:disabled) {
+  border-color: var(--grn);
+  color: var(--grn);
+}
+
+.oauth-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.oauth-btn.discord:hover:not(:disabled) {
+  border-color: #7d8ff5;
+  color: #9aa8f7;
+}
+
+.login-foot {
+  margin: 18px 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .account-name {
+    display: none;
+  }
+}
